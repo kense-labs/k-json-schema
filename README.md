@@ -1,9 +1,20 @@
 # k-json-schema
 
-**规划中 · Planned** · K0221 · P0 · [MIT](LICENSE)
+K 语言的模式校验库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的模式校验库，属于「数据格式与安全 / 结构化数据」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+验证对象的 required 字段和 properties 基础类型，拒绝不识别的关键词。返回第一个不匹配的字段路径，不做自动类型转换。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/json.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import json_schema from "kense-labs/k-json-schema@main";
+```
+
+[实际接口](json_schema.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为枚举 count 取 -8..7 的整数和对应字符串，检验 /count 路径及数值类型。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
