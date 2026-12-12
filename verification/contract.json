@@ -1,0 +1,8 @@
+{
+  "scope": "验证对象的 required 字段和 properties 基础类型，拒绝不识别的关键词。返回第一个不匹配的字段路径，不做自动类型转换。",
+  "domain": "枚举 count 取 -8..7 的整数和对应字符串，检验 /count 路径及数值类型。",
+  "mutant": [
+    "        Int n => { return t == \"integer\" || t == \"number\"; },",
+    "        Int n => { return t == \"number\"; },"
+  ]
+}
