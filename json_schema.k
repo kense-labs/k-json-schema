@@ -3,7 +3,7 @@ namespace json_schema;
 import std;
 import json;
 
-fn matches(v: json::Node&, t: const u8[:]) -> bool {
+inline fn matches(v: json::Node&, t: const u8[:]) -> bool {
     match v.val {
         Int n => { return t == "integer" || t == "number"; },
         Num f => { return t == "number"; },
@@ -14,7 +14,7 @@ fn matches(v: json::Node&, t: const u8[:]) -> bool {
         Arr a => { return t == "array"; },
     }
 }
-fn validate(schema: const u8[:], value: const u8[:]) -> u8[>..] {
+inline fn validate(schema: const u8[:], value: const u8[:]) -> u8[>..] {
     var sd: json::Node[>..] = []; var s: u8[>..] = []; var vd: json::Node[>..] = []; var v: u8[>..] = [];
     let spec, err = json::parse(schema, sd, s); guard spec else { return str("#schema"); }
     let root, reason = json::parse(value, vd, v); guard root else { return str("#json"); }
