@@ -1,16 +1,23 @@
-# 模式校验接口草案
+# `json_schema` API
 
-建议导入名为 `json_schema`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `json_schema`
 
-```text
-compile(schema)
-validate(value)
-errors()
-```
+## Public Functions
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 文档节点与选项，首个夹具使用「对象要求 count 为整数，输入字符串 3」 |
-| 成功 | 返回节点或结构化错误，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。嵌套超限时终止并报告路径 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `type_of(v: json::Node&) -> const u8[:]` — Returns the JSON type name (`"integer"`, `"number"`, `"boolean"`, `"string"`, `"null"`, `"object"`, `"array"`).
+- `is_valid_type_name(t: const u8[:]) -> bool` — Returns `true` if `t` is a recognized JSON Schema type name.
+- `matches(v: json::Node&, t: const u8[:]) -> bool` — Returns `true` if `v` matches type `t` (`integer` also matches `number`).
+- `validate_node(spec: json::Node&, root: json::Node&) -> u8[>..]` — Validates an already-parsed JSON node against an already-parsed schema node. Returns `""` on success, `"#schema"` if the schema is invalid, or the JSON Pointer path of the first failing value.
+- `validate(schema: const u8[:], value: const u8[:]) -> u8[>..]` — Parses and validates `value` against `schema`. Returns `""` on success, `"#schema"` / `"#json"` on parse or schema errors, or the failing path.
+- `is_valid(schema: const u8[:], value: const u8[:]) -> bool` — Convenience wrapper returning `validate(schema, value).len == 0`.
+- `is_valid_schema(schema: const u8[:]) -> bool` — Returns `true` if `schema` parses as a valid schema object.
+
+## Supported Schema Keywords
+
+- `type` (all 7 JSON types)
+- `required` (array of strings)
+- `properties` (recursive sub-schemas)
+- `additionalProperties` (`bool`)
+- `items` (recursive array element schema)
+- `minimum`, `maximum` (numeric bounds)
+- `minLength`, `maxLength` (string length bounds)

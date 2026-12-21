@@ -2,6 +2,12 @@
 
 All notable changes to `k-json-schema` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `type_of`, `is_valid_type_name`, `validate_node`, `is_valid`, and `is_valid_schema`.
+- Added recursive validation for `properties`, `items`, `additionalProperties`, `minimum`, `maximum`, `minLength`, `maxLength`, and non-object root types.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
