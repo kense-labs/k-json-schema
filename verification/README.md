@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `1c9b9fab750ef1bc4060d9ccddadf7a7710a82af`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9900824379de7e0a1f7184923a742c8cc1aaeebb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为验证对象的 required 字段和 properties 基础类型，拒绝不识别的关键词。返回第一个不匹配的字段路径，不做自动类型转换。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 16 个，为假的有 16 个。
+- [独立判据及枚举](model.k) 生成 34 个观察值，期望为真的有 17 个，为假的有 17 个。
 - 输入边界为枚举 count 取 -8..7 的整数和对应字符串，检验 /count 路径及数值类型。
-- 契约文件 SHA-256 为 `f614298dfe6c21c43b31659cbb72e78a9645c241503b31cbd1db57b5926bc267`。
+- 契约文件 SHA-256 为 `2f6f2ef2dbd5816b389cf821bd4774ccf48bbd54288ed91e67e11476288e5ed9`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
-states: 65 generated, 33 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=32 Evaluate=32
+states: 69 generated, 35 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=34 Evaluate=34
 VERDICT: PASS
 ```
 
