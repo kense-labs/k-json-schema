@@ -4,5 +4,12 @@
   "mutant": [
     "        Int n => { return t == \"integer\" || t == \"number\"; },",
     "        Int n => { return t == \"number\"; },"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 34,
+    "prefix": 33,
+    "previousFull": 32,
+    "previousSource": "1c9b9fab750ef1bc4060d9ccddadf7a7710a82af",
+    "preservedRowsSha256": "2b4b9ef46032ef553117938d7fa8af8e26b3129bbfa754979875e9c8183dbb32"
+  }
 }
